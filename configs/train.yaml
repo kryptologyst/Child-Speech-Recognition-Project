@@ -1,0 +1,74 @@
+# Default configuration for child speech recognition training
+
+# Model configuration
+model:
+  name: "facebook/wav2vec2-large-960h"
+  freeze_feature_extractor: false
+  child_adaptations: true
+  vocab_size: null  # Will be set automatically
+
+# Training configuration
+training:
+  batch_size: 8
+  learning_rate: 1e-5
+  weight_decay: 0.01
+  epochs: 10
+  warmup_steps: 500
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 1
+  
+# Data configuration
+data:
+  data_dir: "data"
+  sample_rate: 16000
+  max_duration: 20.0
+  min_duration: 1.0
+  num_workers: 4
+  
+# Augmentation configuration
+augmentation:
+  enabled: true
+  speed_perturb: true
+  pitch_perturb: true
+  noise_augment: true
+  reverb_augment: false
+  spec_augment: true
+  
+# Audio processing configuration
+audio:
+  n_fft: 1024
+  hop_length: 256
+  n_mels: 80
+  preemphasis: 0.97
+  normalize: true
+  
+# Evaluation configuration
+evaluation:
+  metrics: ["wer", "cer", "token_accuracy", "latency"]
+  save_predictions: true
+  save_audio_samples: true
+  
+# Logging configuration
+logging:
+  log_level: "INFO"
+  log_dir: "logs"
+  use_wandb: false
+  use_tensorboard: true
+  
+# Checkpointing configuration
+checkpointing:
+  save_dir: "checkpoints"
+  save_top_k: 3
+  monitor: "val_wer"
+  mode: "min"
+  save_last: true
+  
+# Device configuration
+device:
+  auto: true
+  cuda: true
+  mps: true
+  
+# Reproducibility
+seed: 42
+deterministic: true
